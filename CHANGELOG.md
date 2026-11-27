@@ -7,6 +7,7 @@
 - Help page: follows the drupal.org help text standard (translatable About and Uses sections) instead of printing README.md as raw text.
 - Patterns: the Solo and APEX bridges map nothing; the controls sit on the dark stage and keep the stage tokens.
 - Patterns: every hard-coded color is now a vvjb token, and Solo and APEX get a theme bridge (`pattern-bridge-solo`, `pattern-bridge-apex`) that maps the vvjb controls to the theme colors; the black-and-white look is unchanged.
+- **Patterns**: 5 ready-made designs for this format (Dockrail, Ledger, Switchboard, Swatch, Nightstory). Pick one in the "Patterns" section of the format settings and its layout, animation, styling and deep linking settings are applied to the view. Needs the `vvj_patterns` module from `vvj_core`; the optional `vvj_patterns_demo` module adds example views.
 
 ### Fixed
 
@@ -27,10 +28,37 @@
 - Accessibility: the current slide no longer makes its non-control elements (`tabindex="-1"`, links without `href`) into Tab stops; only links, buttons and fields follow the slide.
 - Accessibility: the Swatch and Ledger Patterns now show the summary and link (24 px tall at least) instead of hiding them.
 - Accessibility: carousel keys (Space, arrows, Home, End) act only when the carousel itself has focus, so a focused button keeps Space; dots are always buttons; control and dot groups carry `role="group"`; the progress bar is hidden from screen readers; timer steps no longer fill the live regions.
-
 - Patterns: prev and next arrows click again (the Pattern reset had made them inherit `pointer-events: none` from the arrow bar); Switchboard card edge no longer clipped on the right.
 - `_setWrapperSize()` lists the horizontal branch first so its layout reads come before any style write (JS-RULES.md rule 3); behavior unchanged.
 - Hover rules that must beat a rest rule are flattened with `:where()` so no new Pattern selector exceeds 0,2,0; the look is unchanged (check-vvj-cascade: winners changed 0).
+
+### Changed
+
+- Text follows the drupal.org standards: the module description begins with a verb, "JavaScript" is spelled as the language spells it, settings titles are in sentence case, and the README has its project and issue queue links.
+- Code style: JavaScript and CSS follow Drupal core's ESLint, Stylelint and Prettier rules, and the spell-check job passes with a project word file. Rendering and behavior are unchanged.
+- Layout: Pattern layout now follows the width the Pattern itself gets (container queries on `vvj-region`) instead of the screen width, so Patterns lay out correctly in a narrow content column; overlays and the Pattern root keep screen-width queries.
+- Accessibility: in Windows high contrast (forced colors) the Pattern icons stay visible; they are masks painted with the text color, which the system used to replace.
+
+## [2.0.0 to 2.0.4] (last release 2026-10-31)
+
+
+**Drop-in upgrade for 1.x sites.** v2 modernizes internals: extends `vvj_core`
+foundation, ships `<vvjb-carousel>` custom element extending `VvjElementBase`,
+AbortController-tracked listeners, View Transitions wrapping slide swaps, while
+preserving every option key, library name, CSS class, plugin ID, theme hook, JS
+behavior key, and public-API method from 1.x.
+
+### Added
+
+- **Dot navigation style** select (Circle / Bar / Square) in Navigation
+  Settings. Prints the matching wrapper class (`bar-dots` / `square-dots`;
+  Circle is the default and adds no class) that v1 required site builders to
+  type into the view's CSS-class field by hand. No CSS added, it reuses the
+  existing dot-style rules and outputs the class in the same spot (the views
+  wrapper). Shown only when dots are enabled.
+
+### Fixed
+
 - **The arrows no longer disappear at the ends.** On a carousel that does not
   loop, the previous arrow on the first page and the next arrow on the last
   page were hidden, which left a gap and shifted the controls beside them.
@@ -52,35 +80,6 @@
   beside it and pulled the group visually to one side. The window is now
   clipped to the visible items, leaving 4px so an edge item's focus ring
   stays whole. Carousels whose items fill the width look exactly as before.
-
-### Changed
-
-- Text follows the drupal.org standards: the module description begins with a verb, "JavaScript" is spelled as the language spells it, settings titles are in sentence case, and the README has its project and issue queue links.
-- Code style: JavaScript and CSS follow Drupal core's ESLint, Stylelint and Prettier rules, and the spell-check job passes with a project word file. Rendering and behavior are unchanged.
-- Layout: Pattern layout now follows the width the Pattern itself gets (container queries on `vvj-region`) instead of the screen width, so Patterns lay out correctly in a narrow content column; overlays and the Pattern root keep screen-width queries.
-
-## [2.0.0] (UNRELEASED)
-
-- Accessibility: in Windows high contrast (forced colors) the Pattern icons stay visible; they are masks painted with the text color, which the system used to replace.
-
-**Drop-in upgrade for 1.x sites.** v2 modernizes internals: extends `vvj_core`
-foundation, ships `<vvjb-carousel>` custom element extending `VvjElementBase`,
-AbortController-tracked listeners, View Transitions wrapping slide swaps, while
-preserving every option key, library name, CSS class, plugin ID, theme hook, JS
-behavior key, and public-API method from 1.x.
-
-### Added
-
-- **Patterns**: 5 ready-made designs for this format (Dockrail, Ledger, Switchboard, Swatch, Nightstory). Pick one in the "Patterns" section of the format settings and its layout, animation, styling and deep linking settings are applied to the view. Needs the `vvj_patterns` module from `vvj_core`; the optional `vvj_patterns_demo` module adds example views.
-- **Dot navigation style** select (Circle / Bar / Square) in Navigation
-  Settings. Prints the matching wrapper class (`bar-dots` / `square-dots`;
-  Circle is the default and adds no class) that v1 required site builders to
-  type into the view's CSS-class field by hand. No CSS added, it reuses the
-  existing dot-style rules and outputs the class in the same spot (the views
-  wrapper). Shown only when dots are enabled.
-
-### Fixed
-
 - Update 10002 converts v1 views to the v2 option shape (value types:
   strings and integers stored where v2 declares integer, boolean and float).
 - Restored v1's support for **any** Views row plugin (Fields *or* Content/entity
