@@ -1,6 +1,6 @@
 name: 'Views Vanilla JavaScript Basic Carousel - VVJB'
 type: module
-description: 'Displays Views results as an accessible carousel.'
+description: 'Displays Views results as an accessible carousel. <a href="https://docs.flashwebcenter.com/vvjb">Documentation</a>, <a href="https://apex.flashwebcenter.com/projects/vvj/vvjb/demo">Live demo</a>'
 core_version_requirement: ^11.3 || ^12
 package: VVJ
 php: 8.3
