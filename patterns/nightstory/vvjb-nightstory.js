@@ -6,6 +6,11 @@
  * words; with JS off the title shows as plain text.
  *
  * @license SPDX-License-Identifier: GPL-2.0-or-later
+ *
+ * @param {Object} Drupal
+ *   The Drupal global object.
+ * @param {Function} once
+ *   Core's once() helper, so each element is set up one time.
  */
 
 ((Drupal, once) => {
