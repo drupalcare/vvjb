@@ -760,7 +760,7 @@
           if (e.target !== this) {
             return;
           }
-          const orientation = this._config.orientation;
+          const { orientation } = this._config;
           let handled = false;
 
           if (orientation === 'horizontal') {
@@ -972,8 +972,7 @@
       if (!this._dotsContainer) {
         return;
       }
-      const scrollLeft = this._dotsContainer.scrollLeft;
-      const scrollWidth = this._dotsContainer.scrollWidth;
+      const { scrollLeft, scrollWidth } = this._dotsContainer;
       const containerWidth = this._dotsContainer.offsetWidth;
       const maxScroll = scrollWidth - containerWidth;
       const threshold = 2;

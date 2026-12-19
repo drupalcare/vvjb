@@ -1,6 +1,34 @@
-# Project words for cspell (drupal.org CI reads this file by name).
-# Pattern names shipped in this module
+#
+(drupal.org
+alaa
+autorun
+by
+CI
+comments
+cspell
+deeplink
 dockrail
+drupalcode
+file
+for
+haddad
+in
+module
+name).
+names
 nightstory
-# Terms used in comments
+nums
+Pattern
+Project
+reads
+shipped
+spacebar
+Terms
+this
 unclipped
+unioned
+upgraders
+used
+vvja
+vvjh
+words
