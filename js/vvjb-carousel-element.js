@@ -153,6 +153,7 @@
       this._wrapper = this._inner.querySelector('.vvjb-carousel-wrapper');
       this._itemsContainer = this._wrapper?.querySelector('.vvjb-items');
       if (!this._wrapper || !this._itemsContainer) {
+        // eslint-disable-next-line no-console
         console.error('VVJB: Required DOM structure missing', this);
         return;
       }
@@ -1332,6 +1333,7 @@
       const totalPages = Math.ceil(this._config.totalSlides / itemsVisible);
       const pageIndex = slideNumber - 1;
       if (pageIndex < 0 || pageIndex >= totalPages) {
+        // eslint-disable-next-line no-console
         console.warn(
           `VVJB: Invalid slide ${slideNumber}. Must be between 1 and ${totalPages}`,
         );
