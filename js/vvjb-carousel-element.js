@@ -419,7 +419,7 @@
         if (span > containerSize) {
           break;
         }
-        count++;
+        count += 1;
         if (count >= max) {
           break;
         }
