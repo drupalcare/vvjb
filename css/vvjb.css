@@ -483,7 +483,7 @@
   justify-content: center;
   width: calc(100% - var(--bar-width));
   height: calc(100% - var(--bar-width));
-  content: attr(aria-valuenow) "%";
+  content: attr(data-progress) "%";
   transition: color 0.3s ease-in-out;
   /* 5.2:1 on the white inner circle (WCAG 1.4.3); #007bff was 3.98:1. */
   color: #0069d9;
@@ -495,12 +495,12 @@
 }
 
 /* Completion state - Scale up and change color */
-.vvjb .vvjb-progress-bar[aria-valuenow="100"] {
+.vvjb .vvjb-progress-bar[data-progress="100"] {
   transform: scale(1.05);
   background: conic-gradient(var(--vvjb-progress-complete-color, #22c55e) 100%, var(--vvjb-progress-complete-color, #22c55e) 0%);
 }
 
-.vvjb .vvjb-progress-bar[aria-valuenow="100"]::after {
+.vvjb .vvjb-progress-bar[data-progress="100"]::after {
   content: "100%";
   /* The inner circle stays white, so white text vanished; dark green is
      5.0:1 on it (WCAG 1.4.3). */
@@ -515,7 +515,7 @@
       visibility 0.3s ease;
   }
 
-  .vvjb .vvjb-progress-bar[aria-valuenow="100"] {
+  .vvjb .vvjb-progress-bar[data-progress="100"] {
     transform: none;
   }
 }

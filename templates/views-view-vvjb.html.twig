@@ -119,9 +119,10 @@
           {% if options.show_progress_bar %}
             <div class="vvjb-progress-wrapper">
               {# Decorative, so hidden from assistive technology: the page
-                 counter and the announcer carry the state. aria-valuenow stays
-                 because the CSS draws the percentage from it. #}
-              <div class="vvjb-progress-bar" aria-hidden="true" aria-valuenow="0"></div>
+                 counter and the announcer carry the state. The CSS draws the
+                 percentage from data-progress (aria-valuenow is invalid
+                 without a role). #}
+              <div class="vvjb-progress-bar" aria-hidden="true" data-progress="0"></div>
             </div>
           {% endif %}
 

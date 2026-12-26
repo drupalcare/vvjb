@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Progress bar: the percentage now lives in a `data-progress` attribute instead of `aria-valuenow`, which is invalid HTML on an element without a role. The bar stays hidden from assistive technology and looks the same. A theme that styled `.vvjb-progress-bar[aria-valuenow]` should use `[data-progress]`.
+
 ## [2.1.0] — 2026-11-27
 
 First release from the new `2.1.x` branch. Covers everything since 2.0.4, the last published release.

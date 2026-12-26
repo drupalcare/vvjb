@@ -1213,9 +1213,10 @@
           (elapsed / this._config.slideTime) * 100,
         );
         this._progressBar.style.setProperty('--progress', `${progress}%`);
-        // Drives the CSS percentage label; the bar itself is aria-hidden.
+        // Drives the CSS percentage label. A data attribute, because
+        // aria-valuenow is invalid without a role, and the bar is aria-hidden.
         this._progressBar.setAttribute(
-          'aria-valuenow',
+          'data-progress',
           String(Math.round(progress)),
         );
         if (this.classList.contains('vvj-pattern')) {
@@ -1246,7 +1247,7 @@
       }
       this._stopProgressBar();
       this._progressBar.style.setProperty('--progress', '0%');
-      this._progressBar.setAttribute('aria-valuenow', '0');
+      this._progressBar.setAttribute('data-progress', '0');
     }
 
     _updatePageCounter() {
